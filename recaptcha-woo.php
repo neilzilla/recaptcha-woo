@@ -63,7 +63,7 @@ function rcfwc_script_enqueue() {
 }
 add_action("wp_enqueue_scripts", "rcfwc_script");
 function rcfwc_script() {
-  if( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
+  if(is_plugin_active('woocommerce/woocommerce.php')) {
   	if ( is_checkout() || is_account_page() ) {
   		 rcfwc_script_enqueue();
   	}
@@ -286,7 +286,7 @@ if(!empty(get_option('rcfwc_key')) && !empty(get_option('rcfwc_secret'))) {
 	  }
 	}
 
-  if( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
+  if(is_plugin_active('woocommerce/woocommerce.php')) {
 
   	// Woo Checkout
   	if( get_option('rcfwc_key') && get_option('rcfwc_woo_checkout') ) {
